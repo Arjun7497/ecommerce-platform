@@ -170,7 +170,7 @@ locals {
 resource "aws_cloudwatch_log_group" "services" {
   for_each          = local.services
   name              = "/ecs/${each.key}"
-  retention_in_days = 1
+  # retention_in_days omitted: the playground IAM user can't call logs:PutRetentionPolicy
 }
 
 # ─── Task definitions (family == service name, as the CI workflows expect) ────
