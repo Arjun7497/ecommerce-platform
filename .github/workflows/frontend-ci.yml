@@ -1,15 +1,8 @@
 name: Frontend CI/CD
 
+# Automatic triggers disabled for now; run manually from the Actions tab.
 on:
-  push:
-    branches: [main, develop]
-    paths:
-      - 'frontend/**'
-      - '.github/workflows/frontend-ci.yml'
-  pull_request:
-    branches: [main]
-    paths:
-      - 'frontend/**'
+  workflow_dispatch:
 
 env:
   AWS_REGION: us-east-1

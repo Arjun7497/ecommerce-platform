@@ -8,8 +8,6 @@ on:
       - '.github/workflows/user-service-ci.yml'
   pull_request:
     branches: [main]
-    paths:
-      - 'services/user-service/**'
 
 env:
   AWS_REGION: us-east-1
