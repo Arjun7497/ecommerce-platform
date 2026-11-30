@@ -8,8 +8,6 @@ on:
       - '.github/workflows/product-service-ci.yml'
   pull_request:
     branches: [main]
-    paths:
-      - 'services/product-service/**'
 
 env:
   AWS_REGION: us-east-1

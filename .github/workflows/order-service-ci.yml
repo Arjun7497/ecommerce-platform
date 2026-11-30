@@ -8,8 +8,6 @@ on:
       - '.github/workflows/order-service-ci.yml'
   pull_request:
     branches: [main]
-    paths:
-      - 'services/order-service/**'
 
 env:
   AWS_REGION: us-east-1
