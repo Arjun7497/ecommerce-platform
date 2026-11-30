@@ -268,6 +268,9 @@ resource "aws_ecs_service" "services" {
   desired_count   = 1
   launch_type     = "FARGATE"
 
+  # Spring Boot tasks take 60-90s to start; don't let ALB health checks kill them early.
+  health_check_grace_period_seconds = 300
+
   network_configuration {
     subnets          = data.aws_subnets.default.ids
     security_groups  = [aws_security_group.ecs.id]
