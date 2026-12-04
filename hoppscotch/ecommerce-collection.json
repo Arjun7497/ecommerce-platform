@@ -1,0 +1,383 @@
+{
+  "v": 1,
+  "name": "Ecommerce Platform - Login to Order Flow",
+  "folders": [
+    {
+      "v": 1,
+      "name": "1 - User",
+      "folders": [],
+      "requests": [
+        {
+          "v": "1",
+          "name": "Register User",
+          "method": "POST",
+          "endpoint": "<<userUrl>>/api/v1/users/register",
+          "params": [],
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "active": true
+            }
+          ],
+          "preRequestScript": "pw.env.set(\"email\", \"user\" + Date.now() + \"@example.com\");",
+          "testScript": "pw.test(\"Status is 201\", () => { pw.expect(pw.response.status).toBe(201); });\npw.env.set(\"userId\", pw.response.body.id);",
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"email\": \"<<email>>\",\n  \"password\": \"<<password>>\",\n  \"firstName\": \"Test\",\n  \"lastName\": \"User\"\n}"
+          }
+        },
+        {
+          "v": "1",
+          "name": "Login",
+          "method": "POST",
+          "endpoint": "<<userUrl>>/api/v1/users/login",
+          "params": [],
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "active": true
+            }
+          ],
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 200\", () => { pw.expect(pw.response.status).toBe(200); });\npw.env.set(\"token\", pw.response.body.token);\npw.env.set(\"userId\", pw.response.body.user.id);",
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"email\": \"<<email>>\",\n  \"password\": \"<<password>>\"\n}"
+          }
+        },
+        {
+          "v": "1",
+          "name": "Get User by ID",
+          "method": "GET",
+          "endpoint": "<<userUrl>>/api/v1/users/<<userId>>",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 200\", () => { pw.expect(pw.response.status).toBe(200); });",
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          }
+        }
+      ]
+    },
+    {
+      "v": 1,
+      "name": "2 - Product",
+      "folders": [],
+      "requests": [
+        {
+          "v": "1",
+          "name": "Create Product",
+          "method": "POST",
+          "endpoint": "<<productUrl>>/api/v1/products",
+          "params": [],
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "active": true
+            }
+          ],
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 201\", () => { pw.expect(pw.response.status).toBe(201); });\npw.env.set(\"productId\", pw.response.body.id);",
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"name\": \"Gaming Laptop\",\n  \"description\": \"High-performance laptop\",\n  \"price\": 1299.99,\n  \"stockQuantity\": 25,\n  \"category\": \"Electronics\",\n  \"imageUrl\": \"https://example.com/laptop.jpg\"\n}"
+          }
+        },
+        {
+          "v": "1",
+          "name": "Get Product by ID",
+          "method": "GET",
+          "endpoint": "<<productUrl>>/api/v1/products/<<productId>>",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 200\", () => { pw.expect(pw.response.status).toBe(200); });",
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          }
+        },
+        {
+          "v": "1",
+          "name": "List Products",
+          "method": "GET",
+          "endpoint": "<<productUrl>>/api/v1/products?page=0&size=10&sortBy=createdAt",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 200\", () => { pw.expect(pw.response.status).toBe(200); });",
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          }
+        }
+      ]
+    },
+    {
+      "v": 1,
+      "name": "3 - Order",
+      "folders": [],
+      "requests": [
+        {
+          "v": "1",
+          "name": "Create Order",
+          "method": "POST",
+          "endpoint": "<<orderUrl>>/api/v1/orders",
+          "params": [],
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "active": true
+            }
+          ],
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 201\", () => { pw.expect(pw.response.status).toBe(201); });\npw.test(\"Status is PENDING\", () => { pw.expect(pw.response.body.status).toBe(\"PENDING\"); });\npw.env.set(\"orderId\", pw.response.body.id);",
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"userId\": \"<<userId>>\",\n  \"shippingAddress\": \"123 Main Street, New York, NY 10001\",\n  \"items\": [\n    {\n      \"productId\": \"<<productId>>\",\n      \"quantity\": 2\n    }\n  ]\n}"
+          }
+        },
+        {
+          "v": "1",
+          "name": "Get Order by ID",
+          "method": "GET",
+          "endpoint": "<<orderUrl>>/api/v1/orders/<<orderId>>",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 200\", () => { pw.expect(pw.response.status).toBe(200); });",
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          }
+        },
+        {
+          "v": "1",
+          "name": "Get Orders by User",
+          "method": "GET",
+          "endpoint": "<<orderUrl>>/api/v1/orders/user/<<userId>>?page=0&size=10",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 200\", () => { pw.expect(pw.response.status).toBe(200); });",
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          }
+        },
+        {
+          "v": "1",
+          "name": "Update Order -> CONFIRMED",
+          "method": "PATCH",
+          "endpoint": "<<orderUrl>>/api/v1/orders/<<orderId>>/status",
+          "params": [],
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "active": true
+            }
+          ],
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 200\", () => { pw.expect(pw.response.status).toBe(200); });\npw.test(\"Status is CONFIRMED\", () => { pw.expect(pw.response.body.status).toBe(\"CONFIRMED\"); });",
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"status\": \"CONFIRMED\"\n}"
+          }
+        },
+        {
+          "v": "1",
+          "name": "Update Order -> SHIPPED",
+          "method": "PATCH",
+          "endpoint": "<<orderUrl>>/api/v1/orders/<<orderId>>/status",
+          "params": [],
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "active": true
+            }
+          ],
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 200\", () => { pw.expect(pw.response.status).toBe(200); });\npw.test(\"Status is SHIPPED\", () => { pw.expect(pw.response.body.status).toBe(\"SHIPPED\"); });",
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"status\": \"SHIPPED\"\n}"
+          }
+        },
+        {
+          "v": "1",
+          "name": "Update Order -> DELIVERED",
+          "method": "PATCH",
+          "endpoint": "<<orderUrl>>/api/v1/orders/<<orderId>>/status",
+          "params": [],
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "active": true
+            }
+          ],
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 200\", () => { pw.expect(pw.response.status).toBe(200); });\npw.test(\"Status is DELIVERED\", () => { pw.expect(pw.response.body.status).toBe(\"DELIVERED\"); });",
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"status\": \"DELIVERED\"\n}"
+          }
+        },
+        {
+          "v": "1",
+          "name": "Get Order (final state)",
+          "method": "GET",
+          "endpoint": "<<orderUrl>>/api/v1/orders/<<orderId>>",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 200\", () => { pw.expect(pw.response.status).toBe(200); });",
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          }
+        }
+      ]
+    },
+    {
+      "v": 1,
+      "name": "4 - Negative checks",
+      "folders": [],
+      "requests": [
+        {
+          "v": "1",
+          "name": "Register - Invalid Email (400)",
+          "method": "POST",
+          "endpoint": "<<userUrl>>/api/v1/users/register",
+          "params": [],
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "active": true
+            }
+          ],
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 400\", () => { pw.expect(pw.response.status).toBe(400); });",
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"email\": \"not-an-email\",\n  \"password\": \"password123\",\n  \"firstName\": \"Bad\",\n  \"lastName\": \"User\"\n}"
+          }
+        },
+        {
+          "v": "1",
+          "name": "Create Order - No Items (400)",
+          "method": "POST",
+          "endpoint": "<<orderUrl>>/api/v1/orders",
+          "params": [],
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "active": true
+            }
+          ],
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 400\", () => { pw.expect(pw.response.status).toBe(400); });",
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"userId\": \"<<userId>>\",\n  \"shippingAddress\": \"123 Main St\",\n  \"items\": []\n}"
+          }
+        },
+        {
+          "v": "1",
+          "name": "Create Product - Negative Price (400)",
+          "method": "POST",
+          "endpoint": "<<productUrl>>/api/v1/products",
+          "params": [],
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "active": true
+            }
+          ],
+          "preRequestScript": "",
+          "testScript": "pw.test(\"Status is 400\", () => { pw.expect(pw.response.status).toBe(400); });",
+          "auth": {
+            "authType": "none",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"name\": \"Bad\",\n  \"price\": -10,\n  \"stockQuantity\": 5,\n  \"category\": \"Misc\"\n}"
+          }
+        }
+      ]
+    }
+  ],
+  "requests": []
+}

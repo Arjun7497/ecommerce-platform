@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Ecommerce Local",
+    "variables": [
+      {
+        "key": "userUrl",
+        "value": "http://localhost:8081"
+      },
+      {
+        "key": "productUrl",
+        "value": "http://localhost:8082"
+      },
+      {
+        "key": "orderUrl",
+        "value": "http://localhost:8083"
+      },
+      {
+        "key": "email",
+        "value": "tester@example.com"
+      },
+      {
+        "key": "password",
+        "value": "password123"
+      },
+      {
+        "key": "token",
+        "value": ""
+      },
+      {
+        "key": "userId",
+        "value": ""
+      },
+      {
+        "key": "productId",
+        "value": ""
+      },
+      {
+        "key": "orderId",
+        "value": ""
+      }
+    ]
+  }
+]
