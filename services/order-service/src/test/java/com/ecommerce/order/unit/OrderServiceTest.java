@@ -24,6 +24,7 @@ import static org.mockito.Mockito.*;
 class OrderServiceTest {
 
     @Mock private OrderRepository orderRepository;
+    @Mock private com.ecommerce.order.repository.OrderStatusHistoryRepository historyRepository;
     @Mock private ProductClient productClient;
     @Mock private org.springframework.context.ApplicationEventPublisher eventPublisher;
     @InjectMocks private OrderService orderService;

@@ -4,7 +4,11 @@ import com.ecommerce.order.client.ProductClient;
 import com.ecommerce.order.dto.CreateOrderRequest;
 import com.ecommerce.order.dto.OrderResponse;
 import com.ecommerce.order.exception.InsufficientStockException;
+import com.ecommerce.order.dto.OrderStatusHistoryResponse;
+import com.ecommerce.order.exception.InvalidStatusTransitionException;
 import com.ecommerce.order.exception.OrderNotFoundException;
+import com.ecommerce.order.model.OrderStatusHistory;
+import com.ecommerce.order.repository.OrderStatusHistoryRepository;
 import com.ecommerce.order.model.Order;
 import com.ecommerce.order.model.OrderItem;
 import com.ecommerce.order.repository.OrderRepository;
@@ -27,6 +31,7 @@ import java.util.UUID;
 public class OrderService {
 
     private final OrderRepository orderRepository;
+    private final OrderStatusHistoryRepository historyRepository;
     private final ProductClient productClient;
     private final ApplicationEventPublisher eventPublisher;
 
@@ -63,6 +68,7 @@ public class OrderService {
         });
 
         Order saved = orderRepository.save(order);
+        recordHistory(saved.getId(), null, saved.getStatus());
         eventPublisher.publishEvent(OrderCreatedEvent.from(saved));
         return toResponse(saved);
     }
@@ -82,11 +88,29 @@ public class OrderService {
         Order order = orderRepository.findById(id)
                 .orElseThrow(() -> new OrderNotFoundException(id));
         Order.OrderStatus previous = order.getStatus();
+        if (!previous.canTransitionTo(status)) {
+            throw new InvalidStatusTransitionException(previous, status);
+        }
         order.setStatus(status);
         Order saved = orderRepository.save(order);
+        recordHistory(saved.getId(), previous, status);
         eventPublisher.publishEvent(new OrderStatusChangedEvent(
                 saved.getId(), saved.getUserId(), previous, saved.getStatus()));
         return toResponse(saved);
+    }
+
+    public List<OrderStatusHistoryResponse> findHistory(UUID id) {
+        if (!orderRepository.existsById(id)) {
+            throw new OrderNotFoundException(id);
+        }
+        return historyRepository.findByOrderIdOrderByChangedAtAsc(id).stream()
+                .map(h -> new OrderStatusHistoryResponse(h.getFromStatus(), h.getToStatus(), h.getChangedAt()))
+                .toList();
+    }
+
+    private void recordHistory(UUID orderId, Order.OrderStatus from, Order.OrderStatus to) {
+        historyRepository.save(OrderStatusHistory.builder()
+                .orderId(orderId).fromStatus(from).toStatus(to).build());
     }
 
     private OrderResponse toResponse(Order order) {
