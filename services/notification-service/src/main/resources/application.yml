@@ -30,5 +30,5 @@ kafka:
 
 notification:
   # Recipient(s) of every order created/updated email. Comma-separate for several addresses.
-  recipient: ${NOTIFICATION_RECIPIENT:orders@example.com}
+  recipient: ${NOTIFICATION_RECIPIENT:m.arjunsvp@gmail.com}
   from: ${NOTIFICATION_FROM:no-reply@ecommerce.local}

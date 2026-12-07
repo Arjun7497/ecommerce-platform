@@ -143,11 +143,14 @@ services:
       KAFKA_BOOTSTRAP_SERVERS: kafka:29092
       MAIL_HOST: mailhog
       MAIL_PORT: 1025
-      NOTIFICATION_RECIPIENT: ${NOTIFICATION_RECIPIENT:-orders@example.com}
+      NOTIFICATION_RECIPIENT: ${NOTIFICATION_RECIPIENT:-m.arjunsvp@gmail.com}
     depends_on:
       kafka:
         condition: service_healthy
       mailhog:
+        condition: service_started
+      # order-service creates the 3-partition topics; start after it so we don't auto-create 1-partition ones
+      order-service:
         condition: service_started
 
   frontend:
