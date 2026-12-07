@@ -129,6 +129,27 @@ services:
       user-service:
         condition: service_started
 
+  mailhog:
+    image: mailhog/mailhog:latest
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+  notification-service:
+    build: ./services/notification-service
+    ports:
+      - "8084:8084"
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      MAIL_HOST: mailhog
+      MAIL_PORT: 1025
+      NOTIFICATION_RECIPIENT: ${NOTIFICATION_RECIPIENT:-orders@example.com}
+    depends_on:
+      kafka:
+        condition: service_healthy
+      mailhog:
+        condition: service_started
+
   frontend:
     build: ./frontend
     ports:
